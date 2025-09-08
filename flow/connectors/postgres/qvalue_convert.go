@@ -239,17 +239,17 @@ var ErrMismatchingRangeType = errors.New("mismatching range type")
 func rangeToTyped[T any](r pgtype.Range[any]) (pgtype.Range[*T], error) {
 	var lower, upper *T
 	if r.Lower != nil {
-		lowerVal, ok := r.Lower.(T)
-		if !ok {
-			return pgtype.Range[*T]{}, ErrMismatchingRangeType
-		}
+		lowerVal, _ := r.Lower.(T)
+		// if !ok {
+		// 	return pgtype.Range[*T]{}, ErrMismatchingRangeType
+		// }
 		lower = &lowerVal
 	}
 	if r.Upper != nil {
-		upperVal, ok := r.Upper.(T)
-		if !ok {
-			return pgtype.Range[*T]{}, ErrMismatchingRangeType
-		}
+		upperVal, _ := r.Upper.(T)
+		// if !ok {
+		// 	return pgtype.Range[*T]{}, ErrMismatchingRangeType
+		// }
 		upper = &upperVal
 	}
 	return pgtype.Range[*T]{
